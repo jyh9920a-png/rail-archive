@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAIL ARCHIVE</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,"Malgun Gothic",sans-serif;
+  background:#f3f6fa;
+  color:#172b4d;
+}
+header{
+  background:#0755a5;
+  color:white;
+  padding:24px 18px;
+}
+header h1{margin:0;font-size:27px}
+header p{margin:8px 0 0;color:#dcecff}
+nav{
+  background:white;
+  padding:14px;
+  display:flex;
+  gap:20px;
+  overflow-x:auto;
+  border-bottom:1px solid #ddd;
+}
+nav a{
+  color:#0755a5;
+  text-decoration:none;
+  font-weight:bold;
+  white-space:nowrap;
+}
+main{padding:20px;max-width:900px;margin:auto}
+.welcome{
+  background:#0755a5;
+  color:white;
+  padding:25px;
+  border-radius:12px;
+  margin-bottom:22px;
+}
+.welcome h2{margin-top:0}
+.section-title{
+  border-left:5px solid #0875d1;
+  padding-left:12px;
+  margin:30px 0 15px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.card{
+  background:white;
+  padding:18px;
+  border-radius:10px;
+  border:1px solid #e1e7ef;
+}
+.card h3{margin:0 0 8px;color:#0755a5}
+.card p{font-size:14px;color:#64748b;margin-bottom:0}
+.search{
+  width:100%;
+  padding:15px;
+  border:1px solid #cbd5e1;
+  border-radius:9px;
+  font-size:15px;
+}
+footer{
+  background:#102c4c;
+  color:white;
+  text-align:center;
+  padding:25px;
+  margin-top:35px;
+  font-size:13px;
+}
+@media(max-width:500px){
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🚄 RAIL ARCHIVE</h1>
+  <p>대한민국 철도 정보 아카이브</p>
+</header>
+
+<nav>
+  <a href="#home">홈</a>
+  <a href="#trains">열차 도감</a>
+  <a href="#stations">철도역</a>
+  <a href="#routes">노선 정보</a>
+  <a href="#terms">철도 용어</a>
+</nav>
+
+<main id="home">
+
+  <section class="welcome">
+    <h2>대한민국 철도의 모든 것</h2>
+    <p>열차부터 철도역, 노선과 전문 용어까지.</p>
+    <p>RAIL ARCHIVE에서 철도 정보를 찾아보세요.</p>
+  </section>
+
+  <input class="search" id="search"
+  placeholder="🔍 열차, 역, 노선 검색..."
+  oninput="searchCards()">
+
+  <h2 class="section-title" id="trains">🚄 열차 도감</h2>
+  <div class="grid">
+    <div class="card"><h3>KTX</h3><p>대한민국 고속철도</p></div>
+    <div class="card"><h3>KTX-산천</h3><p>한국형 고속열차</p></div>
+    <div class="card"><h3>KTX-이음</h3><p>동력분산식 고속열차</p></div>
+    <div class="card"><h3>SRT</h3><p>수서고속철도 열차</p></div>
+  </div>
+
+  <h2 class="section-title" id="stations">🚉 철도역 정보</h2>
+  <div class="grid">
+    <div class="card"><h3>광명역</h3><p>경부고속철도 주요 역</p></div>
+    <div class="card"><h3>서울역</h3><p>수도권의 주요 철도역</p></div>
+    <div class="card"><h3>오송역</h3><p>고속철도 분기 주요 역</p></div>
+    <div class="card"><h3>부산역</h3><p>경부고속철도 종착역</p></div>
+  </div>
+
+  <h2 class="section-title" id="routes">🗺️ 노선 정보</h2>
+  <div class="grid">
+    <div class="card"><h3>경부고속선</h3><p>고속철도 노선</p></div>
+    <div class="card"><h3>호남고속선</h3><p>호남권 고속철도 노선</p></div>
+    <div class="card"><h3>경부선</h3><p>대한민국 주요 일반철도</p></div>
+    <div class="card"><h3>호남선</h3><p>호남권 주요 일반철도</p></div>
+  </div>
+
+  <h2 class="section-title" id="terms">📚 철도 용어</h2>
+  <div class="grid">
+    <div class="card"><h3>시운전</h3><p>차량이나 시설의 성능을 시험하는 운행</p></div>
+    <div class="card"><h3>교행</h3><p>서로 반대 방향의 열차가 엇갈리는 것</p></div>
+    <div class="card"><h3>병주</h3><p>두 열차가 나란히 달리는 것</p></div>
+    <div class="card"><h3>계통</h3><p>열차 운행의 연결 및 운영 체계</p></div>
+  </div>
+
+</main>
+
+<footer>
+  RAIL ARCHIVE<br>
+  Korean Railway Information Archive<br>
+  개인 철도 정보 프로젝트
+</footer>
+
+<script>
+function searchCards(){
+  const q=document.getElementById("search").value.toLowerCase();
+  document.querySelectorAll(".card").forEach(card=>{
+    card.style.display=card.innerText.toLowerCase().includes(q)
+      ? "" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
